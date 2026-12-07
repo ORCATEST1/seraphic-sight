@@ -1,5 +1,16 @@
 import { esc, isEmail, rateLimit } from "./_utils.js";
 
+// Prefer flagging suspicious inquiries to silently discarding potential customers.
+// Match multiple independent signals, not isolated words such as "funding".
+export function suspectedSolicitation(description) {
+  const text = String(description ?? "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ");
+  const finance = /\b(?:business (?:funding|financing|loans?|capital)|merchant cash advance|working capital|financial backing|backing of aerial photographers|funding opportunities|pre[- ]?approved funding)\b/.test(text);
+  const pitch = /\b(?:private (?:group|lenders?)|opening up some of their regulations|who(?:'s| is) the right person|synergy|my partner thought|funding offer|no obligation|quick call)\b/.test(text);
+  const strongSeoPitch = /\b(?:seo services|guaranteed (?:google )?rankings|first page of google|buy backlinks)\b/.test(text) &&
+    /\b(?:offer|proposal|interested|quick call|your website|your business)\b/.test(text);
+  return (finance && pitch) || strongSeoPitch;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   if (typeof req.headers["content-type"] !== "string" || !/^application\/json(?:\s*;|\s*$)/i.test(req.headers["content-type"]))
@@ -52,6 +63,9 @@ export default async function handler(req, res) {
     }
   }
 
+  // Keep suspicious submissions reviewable, but give them a separate inbox subject.
+  const isSolicitation = suspectedSolicitation(desc);
+
   // Preview deployments share provider credentials unless Vercel scopes them
   // separately. Do not send real customer mail from preview by default.
   const previewRecipient = process.env.PREVIEW_CONTACT_EMAIL_TO;
@@ -73,9 +87,10 @@ export default async function handler(req, res) {
       from: "quotes@seraphicsight.com",
       to: process.env.VERCEL_ENV === "preview" ? previewRecipient : "joseph@seraphicsight.com",
       reply_to: normalizedEmail,
-      subject: `New Quote Request — ${esc(type)}`,
+      subject: `${isSolicitation ? "[Suspected Solicitation] " : ""}New Quote Request — ${esc(type)}`,
       html: `
         <h2 style="font-family:sans-serif;color:#111">New Quote Request</h2>
+        ${isSolicitation ? '<p style="font-family:sans-serif;color:#92400e">Possible unsolicited sales or financing pitch. Review before responding.</p>' : ""}
         <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse;width:100%">
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600;width:160px">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(normalizedName)}</td></tr>
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Email</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(normalizedEmail)}</td></tr>
