@@ -101,7 +101,7 @@ function Footer() {
       </div>
     </div>
     <div className="inner-footer-contact"><a href="mailto:joseph@seraphicsight.com">joseph@seraphicsight.com</a><a href="tel:+15627431698">(562) 743-1698</a></div>
-    <div className="inner-footer-bottom"><span>© {new Date().getFullYear()} SERAPHIC SIGHT LLC</span><span>FAA PART 107 / SOUTHERN CALIFORNIA</span></div>
+    <div className="inner-footer-bottom"><span>© {new Date().getFullYear()} SERAPHIC SIGHT</span><span>FAA PART 107 / SOUTHERN CALIFORNIA</span></div>
   </footer>;
 }
 
