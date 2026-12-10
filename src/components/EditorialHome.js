@@ -104,7 +104,7 @@ export default function EditorialHome() {
         <p>Tell us about the location, the deliverables you need, and your timeline.</p>
         <EditorialLink to="/contact">REQUEST A PROJECT QUOTE</EditorialLink>
         <div className="ed-contact-details"><a href="mailto:joseph@seraphicsight.com">joseph@seraphicsight.com <Arrow/></a><a href="tel:+15627431698">(562) 743-1698 <Arrow/></a></div>
-        <footer className="ed-footer"><span>© {new Date().getFullYear()} SERAPHIC SIGHT LLC</span><span>AERIAL IMAGING / SOUTHERN CALIFORNIA</span><Link to="/faq">FAQ</Link><Link to="/service-area">SERVICE AREA</Link></footer>
+        <footer className="ed-footer"><span>© {new Date().getFullYear()} SERAPHIC SIGHT</span><span>AERIAL IMAGING / SOUTHERN CALIFORNIA</span><Link to="/faq">FAQ</Link><Link to="/service-area">SERVICE AREA</Link></footer>
       </section>
     </main>
   </div>;
