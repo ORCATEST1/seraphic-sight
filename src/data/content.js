@@ -37,7 +37,7 @@ export const NAV_LINKS = [
 // ===== TRUST BAR =====
 export const STATS = [
   { value: "FAA Part 107", label: "Certified" },
-  { value: "Fully Insured", label: "COI Available" },
+  { value: "Insurance", label: "Scope-Specific" },
   { value: "3–4 Day", label: "Turnaround" },
   { value: "So. & Central", label: "California" },
 ];
@@ -157,7 +157,7 @@ export const CON_CAPABILITIES = [
   },
   {
     title: "Insurance & Compliance",
-    desc: "Every flight is FAA Part 107 compliant. Full liability insurance with COI provided upon request. We coordinate access and safety with your site superintendent.",
+    desc: "Every flight is FAA Part 107 compliant. Insurance requirements and certificate availability are confirmed for each assignment. We coordinate access and safety with your site superintendent.",
   },
 ];
 
