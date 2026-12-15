@@ -32,6 +32,10 @@
       "dest": "/construction/index.html"
     },
     {
+      "src": "^/pricing/?$",
+      "dest": "/pricing/index.html"
+    },
+    {
       "src": "^/portfolio/?$",
       "dest": "/portfolio/index.html"
     },

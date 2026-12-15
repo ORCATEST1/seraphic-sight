@@ -6,7 +6,7 @@ import "./EditorialHome.css";
 const FALLBACK = "https://res.cloudinary.com/dpc1noikx/image/upload/w_1000,c_limit,f_auto,q_auto/DJI_0944_gho2t4";
 
 const PHOTO = "https://res.cloudinary.com/dpc1noikx/image/upload/w_1400,h_1500,c_fill,f_auto,q_auto/DJI_0944_gho2t4";
-const MAP = "https://res.cloudinary.com/dpc1noikx/image/upload/w_1000,f_auto,q_auto/v1778210648/map-snapshot_q3dk25.png";
+const MAP = "/site-mapping.webp";
 
 function Arrow() {
   return <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" /></svg>;
@@ -38,6 +38,7 @@ export default function EditorialHome() {
     { label:"Work", to:"/portfolio" },
     { label:"Property", to:"/property-marketing" },
     { label:"Construction", to:"/construction" },
+    { label:"Pricing", to:"/pricing" },
     { label:"Contact", to:"/contact" }
   ];
   return <div className="editorial-home">

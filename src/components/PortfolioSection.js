@@ -9,7 +9,7 @@ import "./PortfolioEditorial.css";
 /* ─── Cloudinary helpers ──────────────────────────────────────────────────── */
 const CLD    = "https://res.cloudinary.com/dpc1noikx";
 const img    = (id, w = 900, h = 600) =>
-  `${CLD}/image/upload/w_${w},h_${h},c_fill,f_auto,q_auto/${id}`;
+  id === "map-snapshot_q3dk25" ? "/site-mapping.webp" : `${CLD}/image/upload/w_${w},h_${h},c_fill,f_auto,q_auto/${id}`;
 const vThumb = (id, w = 900, h = 540) =>
   `${CLD}/video/upload/w_${w},h_${h},c_fill,f_jpg,so_2/${id}`;
 const vSrc   = (id) =>

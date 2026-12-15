@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import EditorialHome from "./components/EditorialHome";
-import { PropertyEditorial, ConstructionEditorial } from "./components/EditorialServices";
+import { PropertyEditorial, ConstructionEditorial, PricingEditorial } from "./components/EditorialServices";
 import ServiceAreaMap from "./components/ServiceAreaMap";
 import "./components/EditorialInner.css";
 import "./components/EditorialPolish.css";
@@ -50,7 +50,7 @@ function Nav() {
   const [open,setOpen] = React.useState(false);
   const links = [
     ["Work","/portfolio"],["Property","/property-marketing"],
-    ["Construction","/construction"],["Service Area","/service-area"],
+    ["Construction","/construction"],["Pricing","/pricing"],["Service Area","/service-area"],
     ["FAQ","/faq"],["Contact","/contact"]
   ];
   React.useEffect(() => {
@@ -121,6 +121,10 @@ function Construction() {
 }
 
 // ===== PORTFOLIO =====
+function Pricing() {
+  usePageMeta("Pricing | Seraphic Sight", "Compare construction monitoring, mapping and property photography rates in Southern California.");
+  return <PricingEditorial/>;
+}
 function Portfolio() {
   usePageMeta(
     "Aerial Photography & Drone Video Portfolio | Seraphic Sight",
@@ -448,6 +452,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<EditorialHome/>}/>
         <Route path="/property-marketing" element={<PropertyMarketing/>}/>
+        <Route path="/pricing" element={<Pricing/>}/>
         <Route path="/construction" element={<Construction/>}/>
         <Route path="/portfolio" element={<Portfolio/>}/>
         <Route path="/showroom" element={<Navigate to="/portfolio" replace/>}/>

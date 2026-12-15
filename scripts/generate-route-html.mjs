@@ -11,6 +11,7 @@ const entries = {
     title: "Property Marketing | Aerial Photography & Film | Seraphic Sight",
     description: "Aerial property photography, cinematic film, and listing imagery for Southern California real estate professionals."
   },
+  pricing: { title: "Pricing | Seraphic Sight", description: "Compare construction monitoring, mapping and property photography rates in Southern California." },
   construction: {
     title: "Construction Drone Documentation & Mapping | Seraphic Sight",
     description: "Progress photography, orthomosaic mapping and visual construction documentation for project teams across Southern California."

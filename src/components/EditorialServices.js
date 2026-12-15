@@ -10,7 +10,7 @@ const CLD="https://res.cloudinary.com/dpc1noikx/image/upload/";
 const photo=(id)=>CLD+"w_900,h_600,c_fill,f_auto,q_auto/"+id;
 const PROPERTY_IMAGE=photo("DJI_0944_gho2t4");
 const SITE_IMAGE=photo("sola-florance-construction-aerial_oapibr");
-const MAP_IMAGE=photo("map-snapshot_q3dk25");
+const MAP_IMAGE="/site-mapping.webp";
 
 const propertyOfferings=[
   {title:"Aerial photography",desc:"Show the property, its approach, surroundings and scale from angles that ground photography cannot reach."},
@@ -81,12 +81,25 @@ function PackagePricing(){
     <p className="ess-pricing-note">Published package specifications are a starting point. Airspace, site access, travel, property size and final deliverables are confirmed in the quote.</p>
   </section>;
 }
-function ConstructionPricing(){
+function ConstructionPricing({standalone=false}){
   return <section className="ess-section ess-pricing">
-    <div className="ess-section-heading"><p className="ess-eyebrow">03 / ENGAGEMENTS</p><h2>Scoped to the site.</h2><p>One-off captures and recurring monitoring are quoted against site size, access, capture frequency and required outputs.</p></div>
+    <div className="ess-section-heading"><p className="ess-eyebrow">{standalone?"01 / CONSTRUCTION":"03 / ENGAGEMENTS"}</p><h2>{standalone?"Construction & mapping":"Scoped to the site."}</h2><p>One-off captures and recurring monitoring are quoted against site size, access, capture frequency and required outputs.</p></div>
     <div className="ess-con-price">{CON_PRICING.map(x=><div key={x.service}><span>{x.service}</span><strong>{x.price}</strong></div>)}</div>
     <p className="ess-pricing-note">Mapping, survey-control requirements, CAD exports, point clouds and processing time are determined by scope. Aerial mapping is not a replacement for a licensed boundary or engineering survey.</p>
+    {standalone&&<TextLink to="/contact?type=construction">REQUEST A SITE QUOTE</TextLink>}
   </section>;
+}
+export function PricingEditorial(){
+  return <main className="ess-page ss-rates">
+    <header className="ess-intro">
+      <p className="ess-eyebrow">SOUTHERN CALIFORNIA / SERAPHIC SIGHT</p>
+      <h1>Pricing</h1>
+      <div className="ess-intro-lower"><p>Monthly construction visits start at {CON_PRICING[1].price}. Property photography starts at {PROP_PRICING[0].price}.</p></div>
+    </header>
+    <ConstructionPricing standalone/>
+    <PackagePricing/>
+    <p className="ess-fee">TRAVEL / {TRAVEL_FEE.rate} · {TRAVEL_FEE.nearRule} · {TRAVEL_FEE.farRule}</p>
+  </main>;
 }
 function Process(){
   return <section className="ess-section ess-process"><div><p className="ess-eyebrow">02 / OUR PROCESS</p><h2>Every visit with<br/>a purpose.</h2><p>We coordinate with your site team, work within applicable FAA requirements and deliver media organized around your reporting needs.</p></div>

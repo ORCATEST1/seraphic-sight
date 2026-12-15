@@ -58,3 +58,11 @@
 .ess-fee{border-top:1px solid #55675a;padding-top:30px;margin-top:100px!important;color:#a8b9aa!important;font-size:10px!important;letter-spacing:.09em}
 @media(max-width:940px){.ess-offerings,.ess-process{grid-template-columns:1fr}.ess-package{grid-template-columns:30px 1fr 1.2fr}.ess-package-price{grid-column:2/4;flex-direction:row;align-items:center;gap:20px}.ess-package-price .ess-text-link{margin:0 0 0 auto}}
 @media(max-width:620px){.ess-intro{padding:65px 24px 90px}.ess-intro h1{font-size:clamp(43px,10vw,65px)}.ess-media-pair{grid-template-columns:1fr;gap:35px;padding-bottom:70px}.ess-media-secondary{margin:0!important}.ess-media-secondary img{aspect-ratio:1.3}.ess-package{grid-template-columns:25px 1fr;gap:14px}.ess-package-list,.ess-package-price{grid-column:2}.ess-package-price{justify-content:space-between}.ess-package-price .ess-text-link{font-size:9px}.ess-end-cta{padding:75px 24px 50px}.ess-video-wrap{height:340px}.ess-video-bottom{padding:18px 24px}}
+
+.ss-rates .ess-intro{padding-top:clamp(105px,10vw,145px);padding-bottom:44px}
+.ss-rates .ess-intro h1{margin:16px 0}
+.ss-rates .ess-section{padding-block:52px}
+.ss-rates .ess-section+.ess-section{border-top:1px solid #a6b1a6}
+.ss-rates .ess-section-heading{margin-bottom:28px}
+.ss-rates .ess-fee{padding:30px 6vw;background:#141e1a;color:#f1efe8;margin:0}
+@media(max-width:540px){.ss-rates .ess-con-price>div{flex-direction:column;gap:8px}}
