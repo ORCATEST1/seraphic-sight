@@ -115,4 +115,14 @@ function EndCTA({construction}){return <section className="ess-end-cta">
   <p className="ess-fee">TRAVEL / {TRAVEL_FEE}</p>
 </section>}
 export function PropertyEditorial(){return <main className="ess-page"><EditorialIntro kind="property"/><Offerings kind="property"/><GalleryPair kind="property"/><PackagePricing/><EndCTA construction={false}/></main>}
-export function ConstructionEditorial(){return <main className="ess-page"><EditorialIntro kind="construction"/><Offerings kind="construction"/><GalleryPair kind="construction"/><Process/><ConstructionPricing/><Clients/><EndCTA construction/></main>}
+export function ConstructionEditorial(){return <main className="ess-page"><EditorialIntro kind="construction"/><section id="progress" className="ess-section" style={{scrollMarginTop:90}}>
+  <div className="ess-section-heading">
+    <p className="ess-eyebrow">LONG BEACH, CA / AUG 2023 – DEC 2026</p>
+    <h2>Jordan High School, Phase 6</h2>
+    <p>Follow demolition, foundation work and roof installation across 15 aerial captures. The final comparison places the first and latest views side by side.</p>
+  </div>
+  <video controls playsInline preload="none" poster="/jordan-progress.jpg" aria-label="Jordan High School Phase 6 construction timelapse, silent with dates" width="1920" height="1080" style={{display:"block",width:"100%",height:"auto",background:"#121e2b"}}>
+    <source src="/jordan-progress.mp4" type="video/mp4"/>
+  </video>
+  <p className="ess-pricing-note">DroneDeploy imagery · Capture intervals vary. <a href="/jordan-progress.mp4" style={{color:"inherit"}}>Open the full video</a></p>
+</section><Offerings kind="construction"/><GalleryPair kind="construction"/><Process/><ConstructionPricing/><Clients/><EndCTA construction/></main>}
