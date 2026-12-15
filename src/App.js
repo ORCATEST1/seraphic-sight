@@ -1,5 +1,5 @@
 import React from "react";
-import { PROP_PRICING } from "./data/content";
+import { PROP_PRICING, TRAVEL_FEE } from "./data/content";
 import { Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -359,7 +359,7 @@ function FAQ() {
     {q:"How soon will I receive my files?",a:"Many standard property-image packages can be delivered within approximately 3–4 business days after capture. Processing-intensive maps, complex edits, weather and access constraints can change that schedule. We confirm turnaround in your proposal."},
     {q:"What deliverable formats are available?",a:"Typical property deliverables include edited JPEGs, MP4 video and optional vertical cutdowns or tour links. Construction services may include organized timestamped imagery, orthomosaics and project-specific geospatial formats. We define required outputs before flight rather than assuming every package includes every format."},
     {q:"Can you fly in controlled airspace?",a:"We check each location against current FAA airspace requirements. LAANC authorizations are available for some locations and conditions; other sites may require additional approvals or may not be flyable on the requested date. We never promise approval before checking."},
-    {q:"How is travel calculated?",a:"The published travel rate is $0.70 per mile. Trips under 50 miles use round-trip mileage; trips of 50 miles or more use one-way mileage. The route, applicable fee and any additional expenses are confirmed in your quote."},
+    {q:"How is travel calculated?",a:TRAVEL_FEE},
     {q:"Are your property boundary overlays surveys?",a:"No. White-line parcel outlines and other marketing annotations are visual aids based on the boundaries supplied or verified for the project. They are not a substitute for a licensed land survey or legal property description."},
     {q:"How do I request a shoot?",a:"Use the contact form with your property address or APN, type of project, requested media and target date. We'll review scope and availability and explain the next steps, including any required scheduling or payment terms."},
     {q:"Can you support repeated construction visits?",a:"Yes. Projects can be scoped for one-off documentation or scheduled return visits. Flight paths, frequency, deliverables and site coordination are agreed with your team for consistent progress records."},

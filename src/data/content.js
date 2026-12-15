@@ -16,12 +16,7 @@ export const CON_HERO_VIDEO_URL = "https://res.cloudinary.com/dpc1noikx/video/up
 // ===== TRAVEL FEE =====
 // Threshold: jobs under this many miles are billed round-trip (short hops).
 // Jobs at or beyond this distance are billed one-way (long hauls).
-export const TRAVEL_FEE = {
-  rate: "$0.70/mile",
-  threshold: 50,
-  nearRule: "Under 50 miles: billed round-trip",
-  farRule:  "50+ miles: billed one-way",
-};
+export const TRAVEL_FEE = "Each trip includes the first 20 round-trip road miles from Long Beach. Additional miles are $0.70 each. We count a shared route once and confirm the fee before booking.";
 
 // ===== NAVIGATION =====
 export const NAV_LINKS = [

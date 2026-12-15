@@ -98,7 +98,7 @@ export function PricingEditorial(){
     </header>
     <ConstructionPricing standalone/>
     <PackagePricing/>
-    <p className="ess-fee">TRAVEL / {TRAVEL_FEE.rate} · {TRAVEL_FEE.nearRule} · {TRAVEL_FEE.farRule}</p>
+    <p className="ess-fee">TRAVEL / {TRAVEL_FEE}</p>
   </main>;
 }
 function Process(){
@@ -112,7 +112,7 @@ function EndCTA({construction}){return <section className="ess-end-cta">
   <h2>{construction?<>Your next milestone,<br/>documented.</>:<>A stronger first<br/>impression starts here.</>}</h2>
   <p>Share the address or APN, your deliverables and preferred timing. We'll follow up with scope and availability.</p>
   <TextLink to={construction?"/contact?type=construction":"/contact?type=property-marketing"}>TELL US ABOUT THE PROJECT</TextLink>
-  <p className="ess-fee">TRAVEL / {TRAVEL_FEE.rate} · {TRAVEL_FEE.nearRule} · {TRAVEL_FEE.farRule}</p>
+  <p className="ess-fee">TRAVEL / {TRAVEL_FEE}</p>
 </section>}
 export function PropertyEditorial(){return <main className="ess-page"><EditorialIntro kind="property"/><Offerings kind="property"/><GalleryPair kind="property"/><PackagePricing/><EndCTA construction={false}/></main>}
 export function ConstructionEditorial(){return <main className="ess-page"><EditorialIntro kind="construction"/><Offerings kind="construction"/><GalleryPair kind="construction"/><Process/><ConstructionPricing/><Clients/><EndCTA construction/></main>}
