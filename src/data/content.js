@@ -111,7 +111,7 @@ export const PROP_ADDONS = [
   { name: "Additional aerial video (per min, edited)", price: "$100" },
   { name: "Twilight / golden hour shoot", price: "$150" },
   { name: "Aerial orthomosaic map", price: "$200" },
-  { name: "Rush delivery (24–48 hrs)", price: "+$100" },
+  { name: "Rush delivery (24–48 hrs, subject to confirmation)", price: "+$100" },
   { name: "Additional property (same day, same area)", price: "+$150" },
 ];
 

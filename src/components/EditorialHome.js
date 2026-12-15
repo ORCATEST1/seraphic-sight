@@ -69,10 +69,10 @@ export default function EditorialHome() {
         </div>
         <div className="ed-hero-copy">
           <div className="ed-eyebrow">INDEPENDENT AERIAL IMAGING STUDIO / SOUTHERN CALIFORNIA</div>
-          <h1>A different perspective on the built world.</h1>
+          <h1>Construction progress and aerial mapping.</h1>
           <div className="ed-hero-bottom">
-            <p>Photography, film, and spatial documentation for the places we build and the properties we imagine.</p>
-            <EditorialLink to="/portfolio">EXPLORE SELECTED WORK</EditorialLink>
+            <p>Based in Long Beach, I document jobsites and photograph properties across Southern California as a construction assistant project manager and FAA Part 107 pilot.</p>
+            <EditorialLink to="/contact?type=construction">CHECK A SITE AND DATE</EditorialLink>
           </div>
         </div>
       </section>

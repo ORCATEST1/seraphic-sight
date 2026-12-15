@@ -73,7 +73,7 @@ function PackagePricing(){
       <span className="ess-package-index">{String(i+1).padStart(2,"0")}</span>
       <div><h3>{p.name}</h3>{p.popular&&<p className="ess-package-note">MOST REQUESTED</p>}</div>
       <div className="ess-package-list"><ul>{p.features.map(f=><li key={f}>{f}</li>)}</ul></div>
-      <div className="ess-package-price"><span>FROM</span><strong>{p.price}</strong><TextLink to="/contact?type=property-marketing">ENQUIRE</TextLink></div>
+      <div className="ess-package-price"><span>FROM</span><strong>{p.price}</strong><TextLink to={`/contact?type=property-marketing&package=${encodeURIComponent(p.name)}`}>ENQUIRE</TextLink></div>
     </article>)}</div>
     <details className="ess-addons"><summary>Available add-ons <span>VIEW OPTIONS</span></summary>
       <div>{PROP_ADDONS.map(x=><div className="ess-addon-line" key={x.name}><span>{x.name}</span><strong>{x.price}</strong></div>)}</div>

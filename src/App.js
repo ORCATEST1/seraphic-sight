@@ -1,4 +1,5 @@
 import React from "react";
+import { PROP_PRICING } from "./data/content";
 import { Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -143,7 +144,7 @@ function Contact() {
   const location = useLocation();
   const [form, setForm] = React.useState({
     name: "", email: "", phone: "", type: "Property Marketing",
-    address: "", desc: "", timeline: "", honeypot: "", turnstileToken: "",
+    address: "", desc: "", timeline: "", packageName: "", visitWindow: "", cadence: "", access: "", honeypot: "", turnstileToken: "",
   });
   const [status, setStatus] = React.useState("idle");
   const [errorMessage, setErrorMessage] = React.useState("");
@@ -151,7 +152,7 @@ function Contact() {
   const nameRef = React.useRef(null);
   const emailRef = React.useRef(null);
   const upd = (k, v) => {
-    setForm(p => ({ ...p, [k]: v }));
+    setForm(p => ({ ...p, [k]: v, ...(k === "type" && v !== "Property Marketing" ? { packageName: "" } : {}) }));
     setErrors(p => ({ ...p, [k]: undefined }));
     setStatus("idle");
     setErrorMessage("");
@@ -159,8 +160,12 @@ function Contact() {
   React.useEffect(() => {
     const params = new URLSearchParams(location.search);
     const t = params.get("type");
-    if (t === "property-marketing") setForm(p => ({ ...p, type: "Property Marketing" }));
-    else if (t === "construction") setForm(p => ({ ...p, type: "Construction & Development" }));
+    const tier = PROP_PRICING.find(item => item.name === params.get("package"));
+    setForm(p => ({
+      ...p,
+      type: t === "construction" ? "Construction & Development" : "Property Marketing",
+      packageName: t === "property-marketing" && tier ? tier.name : "",
+    }));
   }, [location.search]);
 
   const handleSubmit = async (event) => {
@@ -228,7 +233,7 @@ function Contact() {
       <header className="ss-contact-head">
         <p className="ss-contact-eyebrow">CONTACT / START A PROJECT</p>
         <h1>Tell us what<br/>you're building.</h1>
-        <p>From a single listing to an active construction site, the right first step is a clear brief. Send us the location, what you need captured, and your timeline.</p>
+        <p>Weekends offer the most flexibility. Local weekday afternoons are available by arrangement. Send your site address and access window so we can confirm timing.</p>
       </header>
       <section className="ss-contact-layout">
         <aside className="ss-contact-aside">
@@ -293,13 +298,33 @@ function Contact() {
             <label htmlFor="contact-description" className="form-label">Project Description</label>
             <textarea id="contact-description" name="description" maxLength={2000} className="form-input"
               style={{ minHeight: 120, resize: "vertical" }} value={form.desc}
-              onChange={e => upd("desc", e.target.value)} placeholder="Deliverables needed, site access notes, specific requirements." />
+              onChange={e => upd("desc", e.target.value)} placeholder="What do you need captured and delivered?" />
           </div>
           <div>
             <label htmlFor="contact-timeline" className="form-label">Preferred Timeline</label>
             <input id="contact-timeline" name="timeline" maxLength={120} className="form-input"
               value={form.timeline} onChange={e => upd("timeline", e.target.value)}
               placeholder="e.g., Within 2 weeks, ASAP, Flexible" />
+          </div>
+          {[
+            ...(form.type === "Property Marketing" ? [["packageName", "Property package", PROP_PRICING.map(item => item.name)]] : []),
+            ["visitWindow", "Site access window", ["Flexible", "Weekends", "Weekday afternoons", "Weekday mornings", "Fixed times (specify above)"]],
+            ["cadence", "Visit frequency", ["One visit", "Weekly", "Monthly", "Quarterly", "By milestone", "Other"]],
+          ].map(([field, label, choices]) => (
+            <div key={field}>
+              <label className="form-label" htmlFor={field}>{label}</label>
+              <select className="form-input" id={field} name={field} value={form[field]}
+                onChange={e => upd(field, e.target.value)}>
+                <option value="">To be confirmed</option>
+                {choices.map(choice => <option key={choice} value={choice}>{choice}</option>)}
+              </select>
+            </div>
+          ))}
+          <div>
+            <label className="form-label" htmlFor="contact-access">Access requirements (optional)</label>
+            <input id="contact-access" name="access" className="form-input" maxLength={250}
+              placeholder="Escort, check-in, orientation or restricted hours" value={form.access}
+              onChange={e => upd("access", e.target.value)} />
           </div>
           <TurnstileField onToken={token => setForm(p => ({ ...p, turnstileToken: token }))} />
           {status === "error" && (

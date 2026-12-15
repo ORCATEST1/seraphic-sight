@@ -12,11 +12,11 @@ export default async function handler(req, res) {
   if (!rateLimit(req, { limit: 5, windowMs: 10 * 60 * 1000 }))
     return res.status(429).json({ error: "Too many requests — please try again later." });
 
-  const { name, email, phone, type, address, desc, timeline, honeypot, turnstileToken } = req.body || {};
+  const { name, email, phone, type, address, desc, timeline, packageName, visitWindow, cadence, access, honeypot, turnstileToken } = req.body || {};
 
   if (!req.body || typeof req.body !== "object" || Array.isArray(req.body))
     return res.status(400).json({ error: "Invalid request." });
-  const fields = { name: 120, email: 254, phone: 40, type: 80, address: 250, desc: 2000, timeline: 120, honeypot: 200, turnstileToken: 2048 };
+  const fields = { name: 120, email: 254, phone: 40, type: 80, address: 250, desc: 2000, timeline: 120, packageName: 80, visitWindow: 80, cadence: 80, access: 250, honeypot: 200, turnstileToken: 2048 };
   if (Object.entries(fields).some(([key, max]) => req.body[key] !== undefined &&
       (typeof req.body[key] !== "string" || req.body[key].length > max)))
     return res.status(400).json({ error: "Invalid field type or length." });
@@ -82,6 +82,10 @@ export default async function handler(req, res) {
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Phone</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(phone) || "—"}</td></tr>
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Project Type</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(type)}</td></tr>
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Address / APN</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(address) || "—"}</td></tr>
+          ${[["Package", packageName], ["Access window", visitWindow], ["Visit frequency", cadence], ["Access requirements", access]]
+            .filter(([, value]) => value)
+            .map(([label, value]) => `<tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(value)}</td></tr>`)
+            .join("")}
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Timeline</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(timeline) || "—"}</td></tr>
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600;vertical-align:top">Description</td><td style="padding:8px 12px">${esc(desc) || "—"}</td></tr>
         </table>
