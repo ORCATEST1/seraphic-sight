@@ -14,8 +14,8 @@ test("property page retains actual published pricing and routes quote CTA", () =
   render(<MemoryRouter><PropertyEditorial/></MemoryRouter>);
   expect(screen.getByRole("heading",{name:/Show the place/i})).toBeInTheDocument();
   expect(screen.getByText("$249")).toBeInTheDocument();
-  expect(screen.getByText("$399")).toBeInTheDocument();
-  expect(screen.getByText("$599")).toBeInTheDocument();
+  expect(screen.getByText("$349")).toBeInTheDocument();
+  expect(screen.getByText("$499")).toBeInTheDocument();
   expect(screen.getAllByRole("link",{name:/ENQUIRE/}).length).toBe(3);
 });
 

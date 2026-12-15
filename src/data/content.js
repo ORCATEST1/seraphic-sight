@@ -80,7 +80,7 @@ export const PROP_PRICING = [
   },
   {
     name: "Professional",
-    price: "$399",
+    price: "$349",
     popular: true,
     features: [
       "25–30 edited photos (aerial + ground), MLS-ready",
@@ -92,7 +92,7 @@ export const PROP_PRICING = [
   },
   {
     name: "Premium",
-    price: "$599",
+    price: "$499",
     popular: false,
     features: [
       "30–40 edited photos (aerial + ground), MLS-ready",
