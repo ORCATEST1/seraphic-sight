@@ -41,3 +41,4 @@ export function rateLimit(req, { limit = 5, windowMs = 10 * 60 * 1000 } = {}) {
   }
   return rec.count <= limit;
 }
+

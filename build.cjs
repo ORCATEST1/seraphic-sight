@@ -1,0 +1,12 @@
+const fs=require('node:fs')
+fs.cpSync('assets','dist',{recursive:true})
+fs.cpSync('media','dist/media',{recursive:true})
+fs.writeFileSync('dist/media/inland.mp4',Buffer.concat(fs.readdirSync('parts').sort().map(p=>fs.readFileSync('parts/'+p))))
+for(const [src,dest] of [['map.webp','site-mapping.webp'],['jordan.jpg','jordan-progress.jpg'],['jordan.mp4','jordan-progress.mp4']])fs.copyFileSync('dist/media/'+src,'dist/'+dest)
+fs.cpSync('pages','dist',{recursive:true})
+if(process.env.CONTACT_REQUIRE_TURNSTILE==='true'){
+ let key=process.env.REACT_APP_TURNSTILE_SITE_KEY
+ if(!key||!/^[a-zA-Z0-9_-]+$/.test(key))throw Error('Missing public Turnstile key')
+ let path='dist/contact/index.html'
+ fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('</head>','<meta name="challenge" content="'+key+'"></head>'))
+}
