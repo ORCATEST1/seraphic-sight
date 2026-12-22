@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   if (Object.entries(fields).some(([key, max]) => req.body[key] !== undefined &&
       (typeof req.body[key] !== "string" || req.body[key].length > max)))
     return res.status(400).json({ error: "Invalid field type or length." });
-  if (!["Property Marketing", "Construction", "Construction & Development", "Other"].includes(type || "Property Marketing"))
+  if (!["Property Marketing", "Construction", "Construction & Development", "Business Profile Photography", "Other"].includes(type || "Property Marketing"))
     return res.status(400).json({ error: "Invalid project type." });
   if (honeypot) return res.status(200).json({ ok: true });
   const normalizedEmail = typeof email === "string" ? email.trim() : email;
