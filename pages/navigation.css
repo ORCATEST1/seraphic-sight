@@ -1,0 +1,53 @@
+/* Main navigation */
+html {scroll-padding-top:96px}
+header,body.home header {
+  position:sticky; top:0; z-index:10; margin:0; padding-inline:var(--pad);
+  background:var(--ink); border:0; transition:transform .24s ease,background-color .2s;
+}
+header::after {content:"";position:absolute;bottom:0;left:var(--pad);right:var(--pad);height:1px;background:#ffffff42}
+body.home header {position:fixed; background:transparent}
+body.home header.raised,body.home header.open {background:var(--ink)}
+header.away:not(.open):not(:has(:focus-visible)) {transform:translateY(-101%)}
+header :focus-visible,.hero .scroll:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+header nav {position:static;transform:none;gap:clamp(20px,2.3vw,48px);margin:auto}
+header .cta {background:var(--gold);border-color:transparent;color:var(--ink);font-weight:600;margin:0;white-space:nowrap;gap:14px}
+header .cta:hover {background:var(--paper);color:var(--ink)}
+header .menu {display:none}
+.service-toggle {display:flex;align-items:center;gap:7px;min-height:46px}
+.service-toggle svg {width:14px;height:14px;stroke-width:2}
+.service-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+header button[aria-expanded=true],header .links a[aria-current],header .service-toggle.active {color:var(--gold)}
+.service-group {position:relative}
+header .links {
+  top:100%; padding:12px 24px 16px; max-height:calc(100dvh - 98px);
+  overflow:auto; background:var(--ink);border:1px solid #ffffff26;
+  box-shadow:0 18px 50px #0004; border-radius:0 0 12px 12px;
+}
+#service-list {top:calc(100% + 18px);width:320px;left:-24px}
+header .links a {display:flex;align-items:center;justify-content:space-between;gap:8px;font:18px/1.3 Lora,serif;min-height:48px}
+header .links a:last-child {border:0}
+.links .service-choices a::after {content:'›';color:var(--gold);font:22px DM,sans-serif}
+.links small {display:block;text-transform:uppercase;color:var(--gold);font:bold 10px DM,sans-serif;letter-spacing:.16em;margin:14px 0 5px}
+.hero .scroll {min-height:44px;white-space:nowrap}
+.hero .scroll svg {transform:rotate(-45deg)}
+.businessHead h1 {max-width:21ch;text-wrap:balance}
+@media(max-width:1000px){
+  header nav {display:none}
+  header .menu {display:grid;place-items:center;width:44px;height:44px;margin-right:-8px}
+  header .cta {margin-left:auto;gap:6px}
+  header .menu[aria-expanded=true] svg {display:none}
+  header .menu[aria-expanded=true]::after {content:'×';font:30px/1 DM,sans-serif}
+  #more {right:var(--pad);width:min(390px,calc(100% - 2 * var(--pad)));max-height:calc(100dvh - 94px);padding-top:8px}
+  #more .secondary {display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #fff3;margin-top:5px}
+  #more .secondary a {border:0;font:14px DM,sans-serif}
+  #more .service-choices {border-bottom:1px solid #fff3}
+}
+@media(max-width:760px){
+  html {scroll-padding-top:76px}
+  #more {max-height:calc(100dvh - 80px - env(safe-area-inset-bottom));padding-inline:18px}
+  .businessHead h1 {font-size:clamp(32px,9vw,56px)}
+}
+@media(max-width:400px){
+  #more a {font-size:17px}
+  header .cta svg {display:none}
+}
