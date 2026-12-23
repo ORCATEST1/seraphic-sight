@@ -1,7 +1,10 @@
 import { esc, isEmail, rateLimit } from "./_utils.js";
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).end();
+  res.setHeader("Cache-Control", "no-store");
+  if (req.headers["sec-fetch-site"] === "cross-site")
+    return res.status(403).json({ error: "Use the form on our site." });
+  if (req.method !== "POST") { res.setHeader("Allow", "POST"); return res.status(405).end(); }
   if (typeof req.headers["content-type"] !== "string" || !/^application\/json(?:\s*;|\s*$)/i.test(req.headers["content-type"]))
     return res.status(415).json({ error: "JSON required." });
   // Enforce real UTF-8 body size after Vercel parses JSON; do not trust Content-Length.

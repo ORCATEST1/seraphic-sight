@@ -8,5 +8,5 @@ if(process.env.CONTACT_REQUIRE_TURNSTILE==='true'){
  let key=process.env.REACT_APP_TURNSTILE_SITE_KEY
  if(!key||!/^[a-zA-Z0-9_-]+$/.test(key))throw Error('Missing public Turnstile key')
  let path='dist/contact/index.html'
- fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('</head>','<meta name="challenge" content="'+key+'"></head>'))
+ fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('<meta http-equiv="Content-Security-Policy" content="script-src \'self\'; frame-src \'none\'; connect-src \'self\'">', '').replace('</head>','<meta name="challenge" content="'+key+'"></head>'))
 }

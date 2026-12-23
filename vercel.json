@@ -1,1 +1,90 @@
-{"buildCommand": "node build.cjs", "outputDirectory": "dist", "routes": [{"src": "/(.*)", "headers": {"Content-Security-Policy": "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY", "Permissions-Policy": "camera=(), microphone=(), geolocation=()"}, "continue": true}, {"src": "^/media/(.*)", "headers": {"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"}, "continue": true}, {"src": "^/timeline/?$", "dest": "/timeline/index.html"}, {"handle": "filesystem"}, {"src": "^/showroom/?$", "status": 308, "headers": {"Location": "/portfolio"}}, {"src": "^/business-photography/?$", "dest": "/business-photography/index.html"}, {"src": "^/property-marketing/?$", "dest": "/property-marketing/index.html"}, {"src": "^/construction/?$", "dest": "/construction/index.html"}, {"src": "^/pricing/?$", "dest": "/pricing/index.html"}, {"src": "^/portfolio/?$", "dest": "/portfolio/index.html"}, {"src": "^/service-area/?$", "dest": "/service-area/index.html"}, {"src": "^/faq/?$", "dest": "/faq/index.html"}, {"src": "^/contact/?$", "dest": "/contact/index.html"}, {"src": "^/worldcup-2030/?$", "dest": "/worldcup.html"}, {"src": "^/$", "dest": "/index.html"}, {"src": "/.*", "dest": "/404.html", "status": 404}], "framework": null, "installCommand": ""}
+{
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; default-src 'self'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; media-src 'self' https://res.cloudinary.com; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; upgrade-insecure-requests",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "X-Frame-Options": "DENY",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+        "X-DNS-Prefetch-Control": "off"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/media/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/privacy/?$",
+      "dest": "/privacy/index.html"
+    },
+    {
+      "src": "^/timeline/?$",
+      "dest": "/timeline/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/showroom/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/portfolio"
+      }
+    },
+    {
+      "src": "^/business-photography/?$",
+      "dest": "/business-photography/index.html"
+    },
+    {
+      "src": "^/property-marketing/?$",
+      "dest": "/property-marketing/index.html"
+    },
+    {
+      "src": "^/construction/?$",
+      "dest": "/construction/index.html"
+    },
+    {
+      "src": "^/pricing/?$",
+      "dest": "/pricing/index.html"
+    },
+    {
+      "src": "^/portfolio/?$",
+      "dest": "/portfolio/index.html"
+    },
+    {
+      "src": "^/service-area/?$",
+      "dest": "/service-area/index.html"
+    },
+    {
+      "src": "^/faq/?$",
+      "dest": "/faq/index.html"
+    },
+    {
+      "src": "^/contact/?$",
+      "dest": "/contact/index.html"
+    },
+    {
+      "src": "^/worldcup-2030/?$",
+      "dest": "/worldcup.html"
+    },
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/.*",
+      "dest": "/404.html",
+      "status": 404
+    }
+  ],
+  "framework": null,
+  "installCommand": ""
+}
