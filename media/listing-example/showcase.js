@@ -12,7 +12,7 @@ function pic(n){
  const [srcName,alt,label]=frames[pos],el=find('.still')
  el.alt=alt;el.src=src[srcName];cap(label,'0'+(pos+1)+' / 03')
 }
-let drawings
+let drawings,stopPreview
 async function model(){
  cap('Illustrative site model','Not to scale')
  const pane=document.createElement('div')
@@ -59,15 +59,14 @@ async function model(){
 function draw(n){
  stage.classList.toggle('layers',n===3)
  if(n!==3){find('.kicker').textContent='Branded listing pages';find('h2').innerHTML='Explore the <em>property</em>';find('.copy').textContent='Buyers can watch the film, browse photos and explore the neighborhood on a page that carries your branding and contact details.'}
- else {find('.kicker').textContent='Interactive site model';find('h2').innerHTML='Explore the <em>property</em>';find('.copy').textContent='Drag the slider to see how the homes, pool and streets fit together. We can include a model like this on your listing page alongside photos, video and a brochure.'}
- const old=find('video');if(old)old.pause()
+ else {find('.kicker').textContent='Interactive 3D model';find('h2').innerHTML='Explore the <em>property</em>';find('.copy').textContent='Drag the slider to see how the homes, pool and streets fit together. We can include a model like this on your listing page alongside photos, video and a brochure.'}
+ stopPreview?.();stopPreview=null;const old=find('video');if(old)old.pause()
  bar.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
  find('.counter').textContent='0'+(n+1)+' / 04'
  if(n===0){
- stage.innerHTML='<img alt="Aerial view of a community pool" loading="lazy" src="'+src.cover+'"><button type="button" class="start" aria-label="Play silent property film excerpt"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor" aria-hidden="true"><path d="M2 1 21 12 2 23Z"/></svg></span></button>'
  cap('Pool courtyard','Film excerpt · 0:08')
- find('.start').onclick=()=>{const useMp4=document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"');stage.innerHTML='<video controls muted playsinline aria-label="Silent aerial orbit of the pool" poster="'+src.cover+'" ><source src="'+(useMp4?src.orbit:src.fallback)+'" type="'+(useMp4?"video/mp4":"video/webm")+'"></video>'
- const v=find('video');v.focus();v.muted=true;v.play().catch(err=>{if(err.name==="AbortError"&&v.isConnected&&v.currentTime===0){const start=()=>{if(v.isConnected&&v.paused&&v.currentTime===0)v.play().catch(()=>{})};if(v.readyState>=3)start();else v.addEventListener("canplay",start,{once:true})}})}
+ const useMp4=document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"');stage.innerHTML='<video controls muted playsinline aria-label="Silent aerial orbit of the pool" poster="'+src.cover+'" ><source src="'+(useMp4?src.orbit:src.fallback)+'" type="'+(useMp4?"video/mp4":"video/webm")+'"></video>'
+ stopPreview=watchPreview(find('video'),true)
  }else if(n===1){stage.innerHTML='<img class="still" alt=""><div class="gallery"><button aria-label="Previous photo" type="button">←</button><button aria-label="Next photo" type="button">→</button></div>'
  pic(pos);find('.gallery button').onclick=()=>pic(pos-1);find('.gallery button:last-child').onclick=()=>pic(pos+1)
  }else if(n===2){
@@ -82,6 +81,11 @@ function draw(n){
 }
 bar.forEach((b,i)=>b.onclick=()=>draw(i))
 new ResizeObserver(()=>{const input=find('.pano + .slider input');if(input)input.oninput()}).observe(stage)
+if(mount.closest('.home')){
+ find('.wrap').setAttribute('aria-label','Interactive 3D property model')
+ find('.quote').href='/property-marketing'
+ find('.quote').firstChild.textContent='Property marketing services '
+}
 draw(3)
 if(location.hash==='#site-model')requestAnimationFrame(()=>mount.scrollIntoView({block:'start',behavior:'instant'}))
 })()
