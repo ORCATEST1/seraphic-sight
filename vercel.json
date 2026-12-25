@@ -48,6 +48,10 @@
       "dest": "/property-marketing/index.html"
     },
     {
+      "src": "^/san-diego-construction-drone-photography/?$",
+      "dest": "/san-diego-construction-drone-photography/index.html"
+    },
+    {
       "src": "^/construction/?$",
       "dest": "/construction/index.html"
     },
