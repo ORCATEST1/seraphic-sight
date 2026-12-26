@@ -1,5 +1,17 @@
 import { esc, isEmail, rateLimit } from "./_utils.js";
 
+function needsReview(name, timeline, desc) {
+  // A single unusual name, acronym, APN or short request is never enough.
+  const randomWord = value => {
+    const word = (value || "").trim();
+    return /^[a-zA-Z]{14,}$/.test(word) &&
+      (word.match(/[A-Z]/g) || []).length >= 3 &&
+      (word.match(/[a-z]/g) || []).length >= 3 &&
+      (word.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g) || []).length >= 5;
+  };
+  return [name, timeline, desc].filter(randomWord).length >= 2;
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.headers["sec-fetch-site"] === "cross-site")
@@ -25,34 +37,26 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Invalid field type or length." });
   if (!["Property Marketing", "Construction", "Construction & Development", "Business Profile Photography", "Other"].includes(type || "Property Marketing"))
     return res.status(400).json({ error: "Invalid project type." });
-  if (honeypot) return res.status(200).json({ ok: true });
+
   const normalizedEmail = typeof email === "string" ? email.trim() : email;
   const normalizedName = typeof name === "string" ? name.trim() : name;
   if (!normalizedName || !isEmail(normalizedEmail))
     return res.status(400).json({ error: "Name and a valid email are required." });
 
-  // Feature-gated until a matching public site key and isolated preview secret
-  // are configured. Never require a challenge without rendering it in the UI.
-  if (process.env.CONTACT_REQUIRE_TURNSTILE === "true") {
-    if (!process.env.TURNSTILE_SECRET_KEY)
-      return res.status(503).json({ error: "Verification temporarily unavailable." });
-    if (typeof turnstileToken !== "string" || !/^[a-zA-Z0-9._-]{10,2048}$/.test(turnstileToken))
-      return res.status(403).json({ error: "Complete the verification challenge." });
+  // Only valid, site-bound verification may release a flagged request.
+  // Preserve unverified submissions for manual review, including during outages.
+  let review = Boolean(honeypot) || needsReview(name, timeline, desc);
+  if (review && !honeypot && process.env.TURNSTILE_SECRET_KEY &&
+      typeof turnstileToken === "string" && /^[a-zA-Z0-9._-]{10,2048}$/.test(turnstileToken)) {
     try {
-      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        signal: AbortSignal.timeout(7000),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST", signal: AbortSignal.timeout(4500),
         body: new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY, response: turnstileToken }),
       });
-      if (!verifyRes.ok) return res.status(503).json({ error: "Verification unavailable." });
-      const verification = await verifyRes.json();
-      if (verification?.success !== true)
-        return res.status(403).json({ error: "Verification failed. Try again." });
-    } catch (error) {
-      console.error("Turnstile verification request failed:", error instanceof Error ? error.name : "unknown");
-      return res.status(503).json({ error: "Verification temporarily unavailable." });
-    }
+      const result = response.ok && await response.json();
+      if (result?.success === true && result.action === "quote" &&
+          ["www.seraphicsight.com","seraphicsight.com"].includes(result.hostname)) review = false;
+    } catch { console.warn("Verification unavailable; routing to manual review."); }
   }
 
   // Preview deployments share provider credentials unless Vercel scopes them
@@ -76,9 +80,9 @@ export default async function handler(req, res) {
       from: "quotes@seraphicsight.com",
       to: process.env.VERCEL_ENV === "preview" ? previewRecipient : "joseph@seraphicsight.com",
       reply_to: normalizedEmail,
-      subject: `New Quote Request — ${esc(type)}`,
+      subject: `${review ? "[SSQuoteReview] Review quote" : "New Quote Request"} — ${type || "Property Marketing"}`,
       html: `
-        <h2 style="font-family:sans-serif;color:#111">New Quote Request</h2>
+        <h2 style="font-family:sans-serif;color:#111">${review ? "Manual review required" : "New Quote Request"}</h2>
         <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse;width:100%">
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600;width:160px">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(normalizedName)}</td></tr>
           <tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:600">Email</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(normalizedEmail)}</td></tr>

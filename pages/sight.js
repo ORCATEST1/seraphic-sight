@@ -159,23 +159,39 @@ if($('.stage')){let v=$('.stage video');v.ontimeupdate=()=>all('.filmbar button'
 if($('form')){
  const f=$('form'),notice=$('#notice'),submit=f.querySelector('[type=submit]')
  const key=document.querySelector('meta[name="challenge"]')?.content
+ function needsReview(name, timeline, desc) {
+  // A single unusual name, acronym, APN or short request is never enough.
+  const randomWord = value => {
+    const word = (value || "").trim();
+    return /^[a-zA-Z]{14,}$/.test(word) &&
+      (word.match(/[A-Z]/g) || []).length >= 3 &&
+      (word.match(/[a-z]/g) || []).length >= 3 &&
+      (word.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g) || []).length >= 5;
+  };
+  return [name, timeline, desc].filter(randomWord).length >= 2;
+}
  if(key){
   const box=$('#verify')
-  box.innerHTML='<p style="font-size:15px">The online form uses Cloudflare Turnstile to block spam. If you accept, Cloudflare will receive your IP address and browser signals for this check. You can also email Joseph directly.</p><button type="button" class="pill">Accept and load verification</button> <a href="mailto:joseph@seraphicsight.com" style="display:inline-block;padding:14px;text-decoration:underline">Email instead</a><div id="challenge-widget"></div>'
-  const accept=box.querySelector('button')
-  submit.disabled=true
-  accept.onclick=()=>{
-   accept.disabled=true
-   const sc=document.createElement('script')
-   const unavailable=()=>{notice.textContent='Verification unavailable. Please email or call Joseph.';submit.disabled=true}
-   sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-   sc.onerror=unavailable
-   sc.onload=()=>{
-    try{window.turnstile.render('#challenge-widget',{sitekey:key,size:'flexible',callback:()=>{submit.disabled=false;notice.textContent='Verification complete.'},'expired-callback':()=>{submit.disabled=true;notice.textContent='Please verify again.'},'error-callback':unavailable});accept.hidden=true}
-    catch{unavailable()}
+  const update=()=>{
+   const flagged=needsReview(f.elements.Name.value,f.elements.Timing.value,f.elements.Notes.value)
+   box.hidden=!flagged
+   if(!flagged||box.childElementCount)return
+   box.innerHTML='<p style="font-size:15px">You can send this request for manual review now. For faster handling, optional Cloudflare Turnstile verification shares your IP address and browser signals with Cloudflare.</p><button type="button" class="pill">Accept and load verification</button><div id="challenge-widget"></div>'
+   const accept=box.querySelector('button')
+   accept.onclick=()=>{
+    accept.disabled=true
+    const sc=document.createElement('script')
+    const unavailable=()=>{notice.textContent='Verification unavailable. You can still send your request.'}
+    sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    sc.onerror=unavailable
+    sc.onload=()=>{
+     try{window.turnstile.render('#challenge-widget',{sitekey:key,action:'quote',size:'flexible',callback:()=>{notice.textContent='Verification complete.'},'error-callback':unavailable});accept.hidden=true}
+     catch{unavailable()}
+    }
+    document.head.append(sc)
    }
-   document.head.append(sc)
   }
+  f.addEventListener('input',update)
  }
  f.onsubmit=async e=>{
  e.preventDefault();if(submit.disabled)return
@@ -183,12 +199,11 @@ if($('form')){
  const payload={name:d.Name.trim(),email:d.Email.trim(),phone:d.Phone,type,address:d.Site.trim(),desc:d.Notes,timeline:d.Timing,packageName:type==='Property Marketing'&&packs.some(p=>p.name===k)?k:'',turnstileToken:d['cf-turnstile-response']||''}
  if(!type){notice.textContent='Please select a service.';return}
   if(!payload.name||!payload.address){notice.textContent='Please enter a name and site address or APN.';return}
- if(key&&!payload.turnstileToken){notice.textContent='Please complete verification first.';return}
  submit.disabled=true;notice.textContent='Sending your request…'
  try{let res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)})
  if(!res.ok||!(await res.json()).ok)throw Error()
  $('#copy').hidden=true;notice.textContent='Request sent. Joseph will follow up at '+payload.email+'.';submit.textContent='Sent ✓';f.reset()
- }catch(err){submit.disabled=false;notice.textContent='Delivery could not be confirmed. Please call (562) 743-1698 or email Joseph directly.';$('#copy').hidden=false;$('#copy textarea').value=Object.entries(d).filter(([key])=>key!=='cf-turnstile-response').map(([a,b])=>a+': '+b).join('\n');if(key&&window.turnstile){submit.disabled=true;window.turnstile.reset()}}
+ }catch(err){submit.disabled=false;notice.textContent='Delivery could not be confirmed. Please call (562) 743-1698 or email Joseph directly.';$('#copy').hidden=false;$('#copy textarea').value=Object.entries(d).filter(([key])=>key!=='cf-turnstile-response').map(([a,b])=>a+': '+b).join('\n');if(key&&window.turnstile){window.turnstile.reset()}}
  }}
 }
 let [legacy,arg]=location.hash.slice(1).split('/');if(legacy==='showroom')legacy='portfolio';if(Object.hasOwn(routes,legacy))location.replace(path(legacy+(arg?'/'+arg:'')));else render()
